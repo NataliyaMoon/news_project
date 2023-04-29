@@ -5,7 +5,7 @@ import FileInput from "../../UI/FileInput/FileInput";
 const PostForm = ({createPostHandler}) => {
     const [state, setState] = useState({
         title: "",
-        content: ""
+        info: ""
     });
 
     const submitFormHandler = e => {
@@ -61,11 +61,11 @@ const PostForm = ({createPostHandler}) => {
                         multiline
                         rows={3}
                         variant="outlined"
-                        id="content"
-                        label="Content"
-                        value={state.content}
+                        id="info"
+                        label="Info"
+                        value={state.info}
                         onChange={inputChangeHandler}
-                        name="content"
+                        name="info"
                     />
                 </Grid>
                 <Grid item xs>

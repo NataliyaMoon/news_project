@@ -3,7 +3,7 @@ const express = require('express');
 const app     = express();
 const {port, db: dbConfig} = require('./config');
 const mongoose = require('mongoose');
-const createNewsRoutes = require('./routes/posts');
+const createNewsRoutes = require('./routes/news');
 const createCommentsRoutes = require('./routes/comments');
 
 app.use(cors());
