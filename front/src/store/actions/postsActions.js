@@ -15,3 +15,8 @@ export const deletePost = createAsyncThunk(
     'news/delete',
     async (id) => await axios.delete('/news/' + id).then(res => res.data)
 );
+
+export const fetchOnePostPost = createAsyncThunk(
+    'news/delete',
+    async (id) => await axios.delete('/news/' + id).then(res => res.data)
+);
