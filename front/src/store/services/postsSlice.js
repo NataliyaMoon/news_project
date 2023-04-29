@@ -1,5 +1,5 @@
-import {createSlice} from "@reduxjs/toolkit";
-import { createPost, fetchPosts } from "../actions/postsActions";
+import { createSlice } from "@reduxjs/toolkit";
+import { createPost, fetchPosts, deletePost } from "../actions/postsActions";
 
 const initialState = {
     posts: []
@@ -15,6 +15,10 @@ const postsSlice = createSlice({
         [createPost.fulfilled]: (state, action) => {
             state.posts.push(action.payload);
         },
+        [deletePost.fulfilled]: (state, action) => {
+            const index = state.posts.findIndex(post => post.id === action.payload);
+            state.posts.splice(index, 1);
+        }
     }
 });
 

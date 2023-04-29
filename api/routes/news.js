@@ -47,7 +47,10 @@ const createRoutes = () => {
     router.delete('/:id', async (req, res) => {
         try {
             const result = await News.findById(req.params.id);
-    
+            // const resultCom = await Comment.findById(req.params)
+            // console.log(resultCom)
+
+            
             if (!result) {
                 res.status(400);
                 throw new Error('Not found');

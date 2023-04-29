@@ -10,7 +10,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 app.use('/api/v1/comments', createCommentsRoutes());
-app.use('/api/v1/posts', createNewsRoutes());
+app.use('/api/v1/news', createNewsRoutes());
       
 const run = async () => {
     await mongoose.connect(

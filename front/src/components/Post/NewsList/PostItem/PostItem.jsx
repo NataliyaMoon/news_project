@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { POST_VIEW } from "../../../../constansts/routes";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import imageNotAvailable from '../../../../assets/images/image_not_available.png';
-import {uploadUrl} from "../../../../constansts/config";
+import { uploadUrl } from "../../../../constansts/config";
 import PropTypes from 'prop-types';
 
 /**
@@ -13,20 +13,21 @@ import PropTypes from 'prop-types';
  * @returns {JSX.Element}
  * @constructor
  */
-const PostItem = ({ id, title, image  }) => {
+const PostItem = ({ id, title, image, deletePost }) => {
     const imagePath = image
-    ?  uploadUrl + '/' + image
-    : imageNotAvailable;
+        ? uploadUrl + '/' + image
+        : imageNotAvailable;
 
     return (
         <Grid item xs={12} sm={12} md={6} lg={4}>
-            <Card>
+            <Card
+            sx={{ margin: 2 }}>  
                 <CardHeader title={title} />
                 <CardContent>
                     <CardMedia
                         image={imagePath}
                         title={title}
-                        sx={{maxWidth: 200, height: 200}}
+                        sx={{ maxWidth: 200, height: 200 }}
                     />
                 </CardContent>
                 <CardActions>
@@ -34,6 +35,8 @@ const PostItem = ({ id, title, image  }) => {
                         <ArrowForwardIosIcon />
                     </IconButton>
                 </CardActions>
+                <IconButton onClick={deletePost}> X Delete post
+                </IconButton>
             </Card>
         </Grid>
     );
