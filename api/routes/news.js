@@ -19,9 +19,21 @@ const upload = multer({ storage });
 const createRoutes = () => {
     router.get('/', async (req, res) => {
         try {
-            res.send(await News.find());
+            res.send(await News.find().select('image title date'));
         } catch (e) {
             res.sendStatus(502);
+        }
+    });
+
+    router.get('/:id', async (req, res) => {
+        try {
+            const news = await News.findById(req.params.id);
+
+            if (!news) return res.sendStatus(404);
+
+            res.send(news);
+        } catch (e) {
+            res.sendStatus(500);
         }
     });
 
@@ -52,8 +64,12 @@ const createRoutes = () => {
                 res.status(400);
                 throw new Error('Not found');
             }
-            await result.remove();
-            res.status(200).json({ id: req.params.id });
+
+            await Comment.find({result}).deleteMany();
+            await result.deleteOne();
+
+            // await result.remove();
+            // res.status(200).json({ id: req.params.id });
     
         } catch (e) {
             res.sendStatus(500);
